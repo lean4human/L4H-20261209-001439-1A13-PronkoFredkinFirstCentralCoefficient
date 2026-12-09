@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-001439-1A13-PronkoFredkinFirstCentralCoefficient",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every periodic spin-$\\tfrac12$ Fredkin chain of length $N\\ge4$, does the first coefficient of the central decomposition $p=S^z-\\sum_{i=1}^n\\alpha_i h_i$ satisfy $\\alpha_1=N/2$ in the ordered and normalized Chevalley basis of §4.2?",
+          "title": "Pronko’s conjecture on the first Cartan coefficient of the periodic Fredkin chain",
+          "value": "It identifies the weight of the first ordered Cartan generator in the separation of total spin into a Cartan part and a commuting residual operator."
+        },
+        "zh": {
+          "statement": "对每条长度为 $N\\ge4$ 的周期自旋 $\\tfrac12$ Fredkin 链，按第 4.2 节的次序和归一化选取 Chevalley 基后，中心分解 $p=S^z-\\sum_{i=1}^n\\alpha_i h_i$ 的首个系数是否满足 $\\alpha_1=N/2$？",
+          "title": "Pronko 关于周期 Fredkin 链首个 Cartan 系数的猜想",
+          "value": "此题确定了把总自旋分解为 Cartan 部分与对易余项时，按原文排序的第一个 Cartan 生成元的系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrei G. Pronko"
+        ],
+        "locator": "arXiv:2507.18291v2, §4.3, printed p. 11, first coefficient guess in the paragraph before Table 2. It uses the Cartan conventions of §4.2 and decomposition (4.3).",
+        "path": "README.md",
+        "prior_credit": "Pronko proposed the coefficient formula in 2025 and tabulated the cases in Table 2 through N = 10. The accompanying written and Lean proofs derive the coefficient from the normalized Cartan relations whenever the decomposition is given.",
+        "revision": "f2e4f15b791c855bdcaeac7ca82ad1ec3228eccc",
+        "sha256": "27bd6e117f3cc9f9b3bec901d17d19ee95be56b7b0305619b87368baa90a4152"
+      },
+      "state": "preparing",
+      "target_digest": "21ae46092f776021ed50c74c3f3775fb39c66ab5b0211793ef16ca86b53919be"
+    }
+  }
 }
