@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every periodic spin-$\\tfrac12$ Fredkin chain of length $N\\ge4$, does the first coefficient of the central decomposition $p=S^z-\\sum_{i=1}^n\\alpha_i h_i$ satisfy $\\alpha_1=N/2$ in the ordered and normalized Chevalley basis of §4.2?",
+      "id": "first-central-coefficient",
+      "lean_fragment": "  ∀ (r : ℕ) (odd : Bool), let N := pronkoChainLength r odd\n    4 ≤ N →\n    ∀ (e h : Fin (r + 2) → PronkoSpinOperator N) (α : Fin (r + 2) → ℂ),\n      (∀ j, e j ≠ 0) →\n      (∀ j, pronkoCommutator (pronkoSpinZ N) (e j) = e j) →\n      (∀ i j, pronkoCommutator (h i) (e j) = pronkoCartan odd i j • e j) →\n      (∀ j, pronkoCommutator (pronkoSpinZ N - ∑ i, α i • h i) (e j) = 0) →\n      α 0 = (N : ℂ) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f2e4f15b791c855bdcaeac7ca82ad1ec3228eccc",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the first coefficient formula on its entire stated length range, given the ordered Cartan and raising relations of a central decomposition.",
+      "credit": "Andrei G. Pronko stated this coefficient guess in arXiv:2507.18291v1 on 24 July 2025 and retained it in v2, §4.3, printed p. 11. Table 2 of v2 reports cases through N=10.",
+      "motivation": "The total z-spin has a Cartan component and a residual that commutes with the symmetry Lie algebra. The first coefficient measures the contribution of the first ordered Cartan generator.",
+      "statement": "For every periodic spin-$\\tfrac12$ Fredkin chain of length $N\\ge4$, does the first coefficient of the central decomposition $p=S^z-\\sum_{i=1}^n\\alpha_i h_i$ satisfy $\\alpha_1=N/2$ in the ordered and normalized Chevalley basis of §4.2?",
+      "title": "Pronko’s conjecture on the first Cartan coefficient of the periodic Fredkin chain"
+    },
+    "zh": {
+      "contribution": "Lean 目标在中心分解所给出的升算子与 Cartan 作用关系下，陈述原题全部链长范围内的首项公式。",
+      "credit": "Andrei G. Pronko 于 2025 年 7 月 24 日在 arXiv:2507.18291v1 提出该系数猜想，并在 v2 第 4.3 节印刷第 11 页保留。v2 的表 2 报告了截至 N=10 的算例。",
+      "motivation": "总自旋的第三分量可分解为 Cartan 部分及与对称李代数对易的余项。首个系数刻画原文排序下第一个 Cartan 生成元的权重。",
+      "statement": "对每条长度为 $N\\ge4$ 的周期自旋 $\\tfrac12$ Fredkin 链，按第 4.2 节的次序和归一化选取 Chevalley 基后，中心分解 $p=S^z-\\sum_{i=1}^n\\alpha_i h_i$ 的首个系数是否满足 $\\alpha_1=N/2$？",
+      "title": "Pronko 关于周期 Fredkin 链首个 Cartan 系数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-001439-1A13-PronkoFredkinFirstCentralCoefficient",
+  "review_scope": {
+    "boundary_cases": "N=4 is rank 2 in even type C, with first coefficient 2 as reported in Table 2. The odd branch starts at N=5 in rank 3. The alternate natural length N=3 is excluded by 4≤N.",
+    "correspondence": {
+      "conclusion": "The first printed coefficient is Lean index 0. The conclusion is the positive equality α₁=N/2 in complex scalars.",
+      "correspondence": "The universal rank parameter r+2 and parity flag enumerate all N≥4, with N=2(r+2)−1 when odd and N=2(r+2) when even. All decompositions in the stated ordered basis supply an instance of the quantified complex coefficient family.",
+      "definitions": "The spin-word basis of (C²)⊗N identifies Sᶻ with the diagonal operator taking a word with u up spins to u−N/2, by §2.1. Chevalley rows act on raising-generator columns by [hᵢ,eⱼ]=Aᵢⱼ eⱼ. In §4.2 the double-edge subscripts use the rank n, and the resulting orientation gives Aₙ₋₁,ₙ=−2 in odd type B and Aₙ,ₙ₋₁=−2 in even type C. Every Table 2 row from N=4 through 10 gives αᵀA=(1,…,1) in this convention.",
+      "hypotheses": "The source supplies the ordered normalized Chevalley data and a central decomposition for this coefficient subquestion. Its nonzero eⱼ in (4.2) are linear combinations of raising words of spin grade +1. Equation (3.1) gives grade ±1 for Σ±, and the commutator adds grades by Jacobi. Thus [Sᶻ,eⱼ]=eⱼ. The normalized Cartan actions and [p,eⱼ]=0 follow from §4.2 and (4.3). Lean quantifies over all complex matrix families satisfying these consequences, so each original decomposition instantiates the target.",
+      "reviewer": "site-review-4mMKOLx_p0rh685kn3tmae3mYUAH115moxPhhnly6Tk",
+      "scope": "This is the first coefficient conjecture in the paragraph before Table 2 on printed p. 11. The existence of the specified Lie algebra and of a nontrivial central residual, the second and third coefficients, and the comparison with the spin-1 Motzkin chain are distinct questions.",
+      "source_statement": "“one can guess that α₁ = N/2 for N ⩾ 4” in the first explicit coefficient conjecture before Table 2, arXiv:2507.18291v2 §4.3, printed p. 11."
+    },
+    "dependencies": "Pronko’s fixed arXiv:2507.18291v2 §2.1, (3.1), §4.2 and (4.3) define the data and imply the target hypotheses. Target.lean depends on the pinned Mathlib matrix, complex-number and finite-sum modules.",
+    "domains": "Natural chain lengths and complex operators on the full spin-1/2 chain space. The coefficient family is complex and has n=⌈N/2⌉ entries.",
+    "nonvacuity": "For the conditional source claim, all supplied decompositions are in scope. Table 2 reports instances at N=4 through N=10, and their coefficient vectors satisfy the exact Cartan equations. Existence for every length is the subject of the preceding conjectures.",
+    "preparer": "site-publication-f2e4f15b791c855bdcaeac7ca82ad1ec3228eccc",
+    "reviewer": "site-review-4mMKOLx_p0rh685kn3tmae3mYUAH115moxPhhnly6Tk",
+    "source_sha256": "27bd6e117f3cc9f9b3bec901d17d19ee95be56b7b0305619b87368baa90a4152",
+    "target_digest": "21ae46092f776021ed50c74c3f3775fb39c66ab5b0211793ef16ca86b53919be"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrei G. Pronko"
+    ],
+    "locator": "arXiv:2507.18291v2, §4.3, printed p. 11, first coefficient guess in the paragraph before Table 2. It uses the Cartan conventions of §4.2 and decomposition (4.3).",
+    "path": "README.md",
+    "prior_credit": "Pronko proposed the coefficient formula in 2025 and tabulated the cases in Table 2 through N = 10. The accompanying written and Lean proofs derive the coefficient from the normalized Cartan relations whenever the decomposition is given.",
+    "revision": "f2e4f15b791c855bdcaeac7ca82ad1ec3228eccc",
+    "sha256": "27bd6e117f3cc9f9b3bec901d17d19ee95be56b7b0305619b87368baa90a4152"
+  },
+  "source_digest": "27bd6e117f3cc9f9b3bec901d17d19ee95be56b7b0305619b87368baa90a4152",
+  "sources": {
+    "README.md": {
+      "sha256": "27bd6e117f3cc9f9b3bec901d17d19ee95be56b7b0305619b87368baa90a4152"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Basic.Complex.Basic\nimport Mathlib.Data.Matrix.Diagonal\nimport Mathlib.Data.Matrix.Mul\n\nopen scoped BigOperators\n\nabbrev PronkoSpinWord (N : ℕ) := Fin N → Bool\n\nabbrev PronkoSpinOperator (N : ℕ) :=\n  Matrix (PronkoSpinWord N) (PronkoSpinWord N) ℂ\n\nnoncomputable def pronkoSpinZ (N : ℕ) : PronkoSpinOperator N :=\n  Matrix.diagonal fun word =>\n    (∑ k : Fin N, if word k then (1 : ℂ) else 0) - (N : ℂ) / 2\n\ndef pronkoCommutator {N : ℕ} (X Y : PronkoSpinOperator N) : PronkoSpinOperator N :=\n  X * Y - Y * X\n\n/-- The chain length for rank `r + 2`. Odd chains have type B, and even chains have type C. -/\ndef pronkoChainLength (r : ℕ) (odd : Bool) : ℕ :=\n  if odd then 2 * (r + 2) - 1 else 2 * (r + 2)\n\n/-- The Cartan entry in row `i` and column `j`, acting by `[hᵢ,eⱼ] = Aᵢⱼ eⱼ`. -/\nnoncomputable def pronkoCartan {r : ℕ} (odd : Bool) (i j : Fin (r + 2)) : ℂ :=\n  (if j = i then 2 else 0) -\n  (if h : i.val + 1 < r + 2 then\n    if j = ⟨i.val + 1, h⟩ then\n      if odd = true ∧ i.val + 2 = r + 2 then 2 else 1\n    else 0\n   else 0) -\n  (if 0 < i.val then\n    if j = ⟨i.val - 1, lt_of_le_of_lt (Nat.sub_le _ _) i.isLt⟩ then\n      if odd = false ∧ i.val + 1 = r + 2 then 2 else 1\n    else 0\n   else 0)\n\n/-- The first coefficient in any central decomposition in the paper's ordered basis.\nThe raising generators in (4.2) have spin grade +1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (r : ℕ) (odd : Bool), let N := pronkoChainLength r odd\n    4 ≤ N →\n    ∀ (e h : Fin (r + 2) → PronkoSpinOperator N) (α : Fin (r + 2) → ℂ),\n      (∀ j, e j ≠ 0) →\n      (∀ j, pronkoCommutator (pronkoSpinZ N) (e j) = e j) →\n      (∀ i j, pronkoCommutator (h i) (e j) = pronkoCartan odd i j • e j) →\n      (∀ j, pronkoCommutator (pronkoSpinZ N - ∑ i, α i • h i) (e j) = 0) →\n      α 0 = (N : ℂ) / 2\n",
+    "state": "preparing",
+    "target_digest": "21ae46092f776021ed50c74c3f3775fb39c66ab5b0211793ef16ca86b53919be"
+  },
+  "target_id": "proposition"
+}
