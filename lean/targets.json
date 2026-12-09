@@ -24,6 +24,30 @@
           "value": "此题确定了把总自旋分解为 Cartan 部分与对易余项时，按原文排序的第一个 Cartan 生成元的系数。"
         }
       },
+      "review": {
+        "boundary_cases": "N=4 is rank 2 in even type C, with first coefficient 2 as reported in Table 2. The odd branch starts at N=5 in rank 3. The alternate natural length N=3 is excluded by 4≤N.",
+        "correspondence": {
+          "conclusion": "The first printed coefficient is Lean index 0. The conclusion is the positive equality α₁=N/2 in complex scalars.",
+          "correspondence": "The universal rank parameter r+2 and parity flag enumerate all N≥4, with N=2(r+2)−1 when odd and N=2(r+2) when even. All decompositions in the stated ordered basis supply an instance of the quantified complex coefficient family.",
+          "definitions": "The spin-word basis of (C²)⊗N identifies Sᶻ with the diagonal operator taking a word with u up spins to u−N/2, by §2.1. Chevalley rows act on raising-generator columns by [hᵢ,eⱼ]=Aᵢⱼ eⱼ. In §4.2 the double-edge subscripts use the rank n, and the resulting orientation gives Aₙ₋₁,ₙ=−2 in odd type B and Aₙ,ₙ₋₁=−2 in even type C. Every Table 2 row from N=4 through 10 gives αᵀA=(1,…,1) in this convention.",
+          "hypotheses": "The source supplies the ordered normalized Chevalley data and a central decomposition for this coefficient subquestion. Its nonzero eⱼ in (4.2) are linear combinations of raising words of spin grade +1. Equation (3.1) gives grade ±1 for Σ±, and the commutator adds grades by Jacobi. Thus [Sᶻ,eⱼ]=eⱼ. The normalized Cartan actions and [p,eⱼ]=0 follow from §4.2 and (4.3). Lean quantifies over all complex matrix families satisfying these consequences, so each original decomposition instantiates the target.",
+          "reviewer": "site-review-4mMKOLx_p0rh685kn3tmae3mYUAH115moxPhhnly6Tk",
+          "scope": "This is the first coefficient conjecture in the paragraph before Table 2 on printed p. 11. The existence of the specified Lie algebra and of a nontrivial central residual, the second and third coefficients, and the comparison with the spin-1 Motzkin chain are distinct questions.",
+          "source_statement": "“one can guess that α₁ = N/2 for N ⩾ 4” in the first explicit coefficient conjecture before Table 2, arXiv:2507.18291v2 §4.3, printed p. 11."
+        },
+        "dependencies": "Pronko’s fixed arXiv:2507.18291v2 §2.1, (3.1), §4.2 and (4.3) define the data and imply the target hypotheses. Target.lean depends on the pinned Mathlib matrix, complex-number and finite-sum modules.",
+        "domains": "Natural chain lengths and complex operators on the full spin-1/2 chain space. The coefficient family is complex and has n=⌈N/2⌉ entries.",
+        "evidence": {
+          "audit_sha256": "538ad149d607c8b50c58186ae17b9bdc181e20ae1a9212087b2c5b2f0aa4701f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b7cd872a8bd9730cbcaec2afd6ee2ba53d1ecb97ecbfcbe4508d72aa66e8bc6c"
+        },
+        "nonvacuity": "For the conditional source claim, all supplied decompositions are in scope. Table 2 reports instances at N=4 through N=10, and their coefficient vectors satisfy the exact Cartan equations. Existence for every length is the subject of the preceding conjectures.",
+        "preparer": "site-publication-f2e4f15b791c855bdcaeac7ca82ad1ec3228eccc",
+        "reviewer": "site-review-4mMKOLx_p0rh685kn3tmae3mYUAH115moxPhhnly6Tk",
+        "source_sha256": "27bd6e117f3cc9f9b3bec901d17d19ee95be56b7b0305619b87368baa90a4152",
+        "target_digest": "21ae46092f776021ed50c74c3f3775fb39c66ab5b0211793ef16ca86b53919be"
+      },
       "source": {
         "authors": [
           "Andrei G. Pronko"
@@ -34,7 +58,7 @@
         "revision": "f2e4f15b791c855bdcaeac7ca82ad1ec3228eccc",
         "sha256": "27bd6e117f3cc9f9b3bec901d17d19ee95be56b7b0305619b87368baa90a4152"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "21ae46092f776021ed50c74c3f3775fb39c66ab5b0211793ef16ca86b53919be"
     }
   }
